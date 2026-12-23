@@ -18,7 +18,7 @@ button{font:inherit;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body class="play">
 <style>
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 main{position:relative;min-height:100%;display:grid;place-items:center;align-content:center;gap:26px;padding:max(28px,env(safe-area-inset-top)) 16px max(28px,env(safe-area-inset-bottom));transition:opacity .8s}
@@ -43,6 +43,48 @@ main{position:relative;min-height:100%;display:grid;place-items:center;align-con
 body.opened .cta{opacity:0}
 </style>
 <canvas id="fx" aria-hidden="true"></canvas>
+
+<style>
+body.play main{display:none}
+#game{display:none;min-height:100%;padding:max(26px,env(safe-area-inset-top)) 16px 30px;text-align:center;transition:opacity .8s}
+body.play #game{display:grid;justify-items:center;align-content:center;gap:16px}
+#game h1{font-size:clamp(32px,7vw,48px)}
+#game .lead{color:#c8d6cc;margin:6px auto 0;max-width:32ch;font-size:17px}
+.stand{position:relative;width:min(84vw,300px);height:300px}
+.pole{position:absolute;left:50%;top:6px;bottom:8px;width:6px;margin-left:-3px;border-radius:3px;background:linear-gradient(90deg,#a8833d,#ecd49a,#a8833d)}
+.knob{position:absolute;left:50%;top:0;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f3dfa6,#a8833d)}
+.tier{position:absolute;left:50%;transform:translateX(-50%);display:flex;justify-content:center;align-items:flex-end;gap:6px}
+.tier::after{content:"";position:absolute;left:-8px;right:-8px;bottom:-8px;height:12px;border-radius:50%;background:linear-gradient(180deg,#fdfbf6,#d9d2c2);box-shadow:0 4px 8px rgba(0,0,0,.35),inset 0 -2px 0 #c9a45c}
+.t1{top:50px;width:44%;height:52px}.t2{top:130px;width:66%;height:58px}.t3{top:218px;width:88%;height:62px}
+.slot{width:56px;height:48px;display:grid;place-items:end center;position:relative;z-index:1}
+.slot svg{width:100%;height:auto;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+.slot:empty::before{content:"";width:36px;height:6px;border-radius:50%;background:rgba(255,255,255,.12);margin-bottom:2px}
+@keyframes pop{0%{transform:scale(0) translateY(-30px)}100%{transform:none}}
+.tray{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:420px}
+.treat{width:78px;min-height:78px;border-radius:16px;border:1px solid rgba(201,164,92,.45);background:rgba(248,245,236,.07);color:#e8dcc0;font-size:12px;display:grid;justify-items:center;gap:2px;padding:8px 4px;transition:transform .2s,opacity .3s}
+.treat:hover{transform:translateY(-2px)}
+.treat svg{width:46px;height:auto}
+.treat.used{opacity:0;pointer-events:none;transform:scale(.6)}
+.treat:focus-visible,#skipGame:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+#quip{min-height:48px;margin:0;max-width:30ch;font:italic 500 21px "Cormorant Garamond",serif;color:#f3e6c4}
+#skipGame{background:none;border:0;color:#a9bdb0;text-decoration:underline;min-height:44px;font-size:14px}
+</style>
+<section id="game" aria-label="Set the afternoon tea">
+  <div>
+    <h1>First things first…</h1>
+    <p class="lead">Before your present, the afternoon tea needs setting. Tap each treat to put it on the stand.</p>
+  </div>
+  <div class="stand" aria-hidden="true">
+    <div class="pole"></div><div class="knob"></div>
+    <div class="tier t1"><div class="slot" data-tier="cake"></div><div class="slot" data-tier="cake"></div></div>
+    <div class="tier t2"><div class="slot" data-tier="scone"></div><div class="slot" data-tier="scone"></div></div>
+    <div class="tier t3"><div class="slot" data-tier="sand"></div><div class="slot" data-tier="sand"></div><div class="slot" data-tier="sand"></div></div>
+  </div>
+  <p id="quip" aria-live="polite"></p>
+  <div class="tray" id="tray"></div>
+  <button id="skipGame" type="button">Skip to the present</button>
+</section>
+
 <main id="m">
   <div class="top">
     <h1>Happy Christmas</h1>
@@ -148,6 +190,38 @@ $('again').addEventListener('click',()=>{
   document.body.classList.remove('revealed','opened');env.classList.remove('open','gone');$('m').style.opacity=1;
   setTimeout(()=>$('seal').focus(),300);
 });
+/* afternoon tea mini-game */
+const art={
+  sand:'<svg viewBox="0 0 60 40"><path d="M6 34 L54 34 L30 8 Z" fill="#f4ead2" stroke="#d8c7a0" stroke-width="2" stroke-linejoin="round"/><path d="M10 30 L50 30" stroke="#8fbf7a" stroke-width="4" stroke-linecap="round"/><path d="M14 26 L46 26" stroke="#f1e3c2" stroke-width="3"/></svg>',
+  scone:'<svg viewBox="0 0 60 44"><ellipse cx="30" cy="34" rx="22" ry="8" fill="#c8924f"/><rect x="8" y="18" width="44" height="16" rx="7" fill="#e1b06a"/><ellipse cx="30" cy="18" rx="22" ry="7" fill="#efc47e"/><ellipse cx="30" cy="14" rx="15" ry="5" fill="#fff8e6"/><ellipse cx="30" cy="10" rx="9" ry="4" fill="#b8263c"/></svg>',
+  cake:'<svg viewBox="0 0 60 48"><path d="M12 40 L48 40 L44 22 L16 22 Z" fill="#f2c2d2"/><path d="M12 40 L48 40" stroke="#c9a45c" stroke-width="3"/><path d="M14 22 Q22 12 30 22 Q38 12 46 22 Z" fill="#fff6ef"/><circle cx="30" cy="10" r="5" fill="#c8263c"/><path d="M30 5 q3 -4 6 -2" stroke="#5e8a4a" stroke-width="2" fill="none"/></svg>'
+};
+const treats=[
+  {k:'sand',n:'Cucumber sandwich',q:'Crusts off, obviously.'},
+  {k:'scone',n:'Scone',q:'Jam first or cream first? We won\u2019t judge.'},
+  {k:'cake',n:'Raspberry tart',q:'Calories don\u2019t count on a spa day.'},
+  {k:'sand',n:'Egg sandwich',q:'Very civilised.'},
+  {k:'scone',n:'Scone',q:'Warm, with lashings of clotted cream.'},
+  {k:'sand',n:'Salmon sandwich',q:'Pinkies up.'},
+  {k:'cake',n:'Strawberry tart',q:'Saving the best till last.'}
+];
+const tray=$('tray');
+tray.innerHTML=treats.map((t,i)=>`<button class="treat" type="button" data-i="${i}" aria-label="Add ${t.n}">${art[t.k]}<span>${t.n}</span></button>`).join('');
+let placed=0;
+function done(){
+  $('quip').textContent='Perfect. Tea is served\u2026 now for the main event.';
+  setTimeout(()=>{$('game').style.opacity=0},1400);
+  setTimeout(()=>{document.body.classList.remove('play');$('m').style.opacity=1;window.scrollTo(0,0);setTimeout(()=>$('seal').focus({preventScroll:true}),300)},2200);
+}
+tray.addEventListener('click',e=>{
+  const b=e.target.closest('.treat');if(!b||b.classList.contains('used'))return;
+  const t=treats[+b.dataset.i],slot=[...document.querySelectorAll(`.slot[data-tier="${t.k}"]`)].find(s=>!s.innerHTML);
+  if(!slot)return;
+  slot.innerHTML=art[t.k];b.classList.add('used');$('quip').textContent=t.q;
+  if(++placed===treats.length)done();
+});
+$('skipGame').addEventListener('click',()=>{document.body.classList.remove('play');$('m').style.opacity=1;window.scrollTo(0,0)});
+
 const ro=new ResizeObserver(size);ro.observe(document.body);size();
 if(still)frame(0);else requestAnimationFrame(frame);
 }
