@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Happy Christmas, Dad</title>
+<meta name="claude:search" content="An interactive Christmas gift reveal for a stargazing experience for two. The viewer steps out under a night sky over a river viaduct, taps the stars of the Plough one by one, follows the pointer stars to the North Star, and a ticket for the present is revealed. Deep night blue with silvery starlight, like an e-card or digital gift voucher.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#04071a;--ink:#eef2ff;--soft:#a9b4d6;--glow:#cfe8ff;--line:#9fd0ff}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:linear-gradient(#04071a 0%,#0a1336 55%,#1a2b5e 88%,#28407a 100%);color:var(--ink);font:16px/1.55 Jost,system-ui,sans-serif;overflow:hidden}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#sky{position:fixed;inset:0;width:100%;height:100%}
+#land{position:fixed;left:0;right:0;bottom:0;width:100%;height:24vh;min-height:120px}
+main{position:relative;height:100%;display:grid;grid-template-rows:auto 1fr auto;padding:max(24px,env(safe-area-inset-top)) 20px calc(max(20px,env(safe-area-inset-bottom)) + 14vh);opacity:0;transition:opacity 1.6s}
+body.out main{opacity:1}
+header{text-align:center;transition:opacity 1s}
+header h1{font-size:clamp(30px,6.5vw,48px)}
+header p{color:var(--soft);margin:10px auto 0;max-width:36ch}
+#stage{display:grid;place-items:center}
+svg#plough{width:min(92vw,600px);max-height:58vh;overflow:visible}
+.st{cursor:pointer;outline:none}
+.st .hit{fill:transparent}
+.st .core{fill:#fff;filter:drop-shadow(0 0 1.4px #fff) drop-shadow(0 0 4px var(--glow))}
+.st.next .ring{stroke:var(--glow);stroke-width:.5;fill:none;animation:pulse 1.6s ease-out infinite;transform-box:fill-box;transform-origin:center}
+.st.done .core{fill:var(--glow)}
+.st:focus-visible .ring{stroke:#fff;stroke-width:.8;opacity:1}
+.st text,.pol text{fill:var(--soft);font:3px Jost,sans-serif;opacity:0;transition:opacity .6s}
+.st.done text{opacity:.8}
+.ln{stroke:var(--line);stroke-width:.55;stroke-linecap:round;filter:drop-shadow(0 0 1.5px var(--line))}
+.pol{opacity:0;transition:opacity 1.2s}.pol.on{opacity:1}.pol.on text{opacity:.95}
+.pol line{stroke:#fff;stroke-width:.35;stroke-dasharray:1.2 1.4;opacity:.7}
+.pol circle{fill:#fff;filter:drop-shadow(0 0 3px #fff)}
+@keyframes pulse{0%{transform:scale(.6);opacity:1}100%{transform:scale(2.6);opacity:0}}
+footer{text-align:center;color:var(--soft);font-size:14px;transition:opacity 1s}
+.link{background:none;border:0;color:var(--soft);text-decoration:underline;min-height:44px;padding:0 12px}
+.link:focus-visible,.btn:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
+</style>
+<canvas id="sky" aria-hidden="true"></canvas>
+<svg id="land" viewBox="0 0 1000 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs><linearGradient id="riv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2c5c"/><stop offset="1" stop-color="#050816"/></linearGradient></defs>
+  <path d="M0 110 C120 90 200 100 300 92 C420 82 520 96 640 88 C760 80 880 98 1000 90 V200 H0Z" fill="#0b1232"/>
+  <path d="M0 132 C90 120 160 124 230 118 L230 150 H0Z M780 116 C860 108 930 120 1000 112 V150 H780Z" fill="#070c24"/>
+  <g fill="#070c24"><circle cx="40" cy="118" r="16"/><circle cx="70" cy="112" r="20"/><circle cx="105" cy="120" r="14"/><circle cx="880" cy="108" r="18"/><circle cx="915" cy="114" r="14"/><circle cx="950" cy="106" r="20"/></g>
+  <path id="via" fill="#070c24" d="M230 96 H780 V150 H740 V138 A34 34 0 0 0 672 138 V150 H640 V138 A34 34 0 0 0 572 138 V150 H540 V138 A34 34 0 0 0 472 138 V150 H440 V138 A34 34 0 0 0 372 138 V150 H340 V138 A34 34 0 0 0 272 138 V150 H230Z"/>
+  <path d="M230 96 h550 v-4 h-550z" fill="#0c1438"/>
+  <rect y="150" width="1000" height="50" fill="url(#riv)"/>
+  <g stroke="#cfe8ff" stroke-opacity=".18" stroke-width="2"><path d="M120 165 h60 M300 172 h90 M520 168 h70 M700 176 h80 M860 166 h50"/></g>
+</svg>
+
+<style>
+#gate{position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:24px;transition:opacity 1.4s;z-index:5}
+body.out #gate{opacity:0;pointer-events:none}
+#gate h1{font-size:clamp(36px,8vw,60px)}
+#gate p{color:var(--soft);margin:14px auto 26px;max-width:30ch;font-size:17px}
+.btn{background:rgba(207,232,255,.08);border:1px solid rgba(207,232,255,.4);color:var(--ink);border-radius:999px;min-height:48px;padding:0 28px;font-size:16px;letter-spacing:.01em;backdrop-filter:blur(4px)}
+.btn:hover{background:rgba(207,232,255,.16)}
+</style>
+<section id="gate">
+  <div>
+    <h1>For Dad</h1>
+    <p>Pop the kettle on, then step outside with us for a minute.</p>
+    <button class="btn" id="go" type="button">Look up</button>
+  </div>
+</section>
+
+<main>
+  <header id="intro">
+    <h1>Happy Christmas, Dad</h1>
+    <p id="hint">Your present is hidden in the sky. Tap the glowing star, then follow it to the next.</p>
+  </header>
+  <div id="stage">
+    <svg id="plough" viewBox="0 0 100 82" role="group" aria-label="The Plough constellation. Tap each star in turn."></svg>
+  </div>
+  <footer id="foot"><span id="count">0 of 7 stars</span> · <button class="link" id="skip" type="button">Just show me</button></footer>
+</main>
+
+<style>
+#reveal{position:fixed;inset:0;display:grid;place-items:center;padding:20px;opacity:0;pointer-events:none;transition:opacity 1.4s ease;z-index:4}
+#reveal.on{opacity:1;pointer-events:auto}
+.ticket{width:min(100%,560px);display:grid;grid-template-columns:minmax(0,1fr) 92px;background:linear-gradient(135deg,rgba(18,30,74,.9),rgba(8,14,42,.92));border:1px solid rgba(207,232,255,.28);border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 60px rgba(159,208,255,.12);overflow:hidden;transform:translateY(16px) scale(.97);transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
+#reveal.on .ticket{transform:none}
+.main{padding:clamp(22px,5vw,38px)}
+.main small{color:var(--glow);font-size:14px}
+.main h2{font-size:clamp(32px,7vw,48px);margin:10px 0 16px}
+.main h2 em{font-weight:400;color:var(--glow)}
+.main p{color:#d7def5;margin:0 0 12px;font-size:16px}
+.sig{font-family:Fraunces,Georgia,serif;font-style:italic;font-size:20px;color:var(--ink);margin-top:20px}
+.stub{border-left:2px dashed rgba(207,232,255,.3);display:grid;place-items:center;position:relative;background:rgba(207,232,255,.04)}
+.stub::before,.stub::after{content:"";position:absolute;left:-13px;width:24px;height:24px;border-radius:50%;background:#060a1f}
+.stub::before{top:-12px}.stub::after{bottom:-12px}
+.stub span{writing-mode:vertical-rl;transform:rotate(180deg);font:600 15px Jost,sans-serif;letter-spacing:.08em;color:var(--glow);white-space:nowrap}
+.stub svg{position:absolute;top:18px;width:30px}
+.again{margin-top:16px;text-align:center}
+@media(max-width:420px){.ticket{grid-template-columns:minmax(0,1fr) 62px}.stub span{font-size:13px}}
+</style>
+<section id="reveal" aria-live="polite">
+  <div>
+    <article class="ticket">
+      <div class="main">
+        <small>You just found the North Star</small>
+        <h2>A night <em>under the stars</em></h2>
+        <p>The two end stars of the Plough always point to it. From Knaresborough, the Plough never sets: it's up there every clear night of the year, wheeling round the North Star.</p>
+        <p>Your present is a stargazing experience for two: a properly dark sky, a telescope, and the time to look up and take it all in together.</p>
+        <p class="sig">Love John, Lucy, Violet and Indigo</p>
+      </div>
+      <div class="stub">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0 L12 8 L20 10 L12 12 L10 20 L8 12 L0 10 L8 8Z" fill="#cfe8ff"/></svg>
+        <span>ADMIT TWO · STARGAZING</span>
+      </div>
+    </article>
+    <div class="again"><button class="link" id="again" type="button">Draw it again</button></div>
+  </div>
+</section>
+
+<script>
+{
+const stars=[
+  {n:'Alkaid',x:8,y:44},{n:'Mizar',x:22,y:38},{n:'Alioth',x:35,y:41},
+  {n:'Megrez',x:48,y:49},{n:'Phecda',x:51,y:67},{n:'Merak',x:74,y:71},{n:'Dubhe',x:78,y:48}
+];
+const P={x:84.5,y:10};
+const svg=document.getElementById('plough'),NS='http://www.w3.org/2000/svg';
+const lines=document.createElementNS(NS,'g');svg.appendChild(lines);
+const pol=document.createElementNS(NS,'g');pol.setAttribute('class','pol');
+pol.innerHTML=`<line x1="78" y1="48" x2="${P.x}" y2="${P.y+3}"/><circle cx="${P.x}" cy="${P.y}" r="1.6"/><text x="${P.x-3}" y="${P.y+1}" text-anchor="end">North Star</text>`;
+svg.appendChild(pol);
+const els=stars.map((s,i)=>{
+  const g=document.createElementNS(NS,'g');g.setAttribute('class','st');g.setAttribute('tabindex','-1');
+  g.setAttribute('role','button');g.setAttribute('aria-label','Star '+(i+1)+', '+s.n);
+  g.innerHTML=`<circle class="hit" cx="${s.x}" cy="${s.y}" r="7"/><circle class="ring" cx="${s.x}" cy="${s.y}" r="3"/><circle class="core" cx="${s.x}" cy="${s.y}" r="1.3"/><text x="${s.x}" y="${s.y+6}" text-anchor="middle">${s.n}</text>`;
+  svg.appendChild(g);return g;
+});
+let step=0;
+const $=id=>document.getElementById(id);
+const count=$('count'),reveal=$('reveal');
+function draw(a,b,d=500){
+  const l=document.createElementNS(NS,'line');l.setAttribute('class','ln');
+  l.setAttribute('x1',a.x);l.setAttribute('y1',a.y);l.setAttribute('x2',a.x);l.setAttribute('y2',a.y);
+  lines.appendChild(l);
+  const t0=performance.now();
+  const tick=t=>{const k=Math.min(1,(t-t0)/d),e=1-(1-k)**3;l.setAttribute('x2',a.x+(b.x-a.x)*e);l.setAttribute('y2',a.y+(b.y-a.y)*e);if(k<1)requestAnimationFrame(tick)};
+  requestAnimationFrame(tick);
+}
+function mark(){
+  els.forEach((g,i)=>{g.classList.toggle('next',i===step);g.classList.toggle('done',i<step);g.setAttribute('tabindex',i===step?'0':'-1')});
+  count.textContent=step+' of 7 stars';
+}
+function complete(){
+  draw(stars[6],stars[3]);
+  $('hint').textContent='Now follow the two end stars upwards…';
+  setTimeout(()=>pol.classList.add('on'),900);
+  setTimeout(finish,2600);
+}
+function hit(i){
+  if(i!==step)return;
+  if(step>0)draw(stars[step-1],stars[step]);
+  step++;mark();
+  if(step===stars.length)complete();
+  else els[step].focus({preventScroll:true});
+}
+function finish(){
+  $('intro').style.opacity=0;$('foot').style.opacity=0;
+  svg.style.transition='opacity 1.4s';svg.style.opacity=.3;
+  reveal.classList.add('on');burst();
+}
+els.forEach((g,i)=>{
+  g.addEventListener('click',()=>hit(i));
+  g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();hit(i)}});
+});
+$('skip').addEventListener('click',()=>{
+  if(step===stars.length)return;
+  while(step<stars.length){if(step>0)draw(stars[step-1],stars[step],300);step++}
+  mark();complete();
+});
+$('again').addEventListener('click',()=>{
+  step=0;lines.innerHTML='';pol.classList.remove('on');reveal.classList.remove('on');svg.style.opacity=1;
+  $('intro').style.opacity=1;$('foot').style.opacity=1;
+  $('hint').textContent='Your present is hidden in the sky. Tap the glowing star, then follow it to the next.';mark();
+});
+$('go').addEventListener('click',()=>{document.body.classList.add('out');setTimeout(()=>els[0].focus({preventScroll:true}),1600)});
+mark();
+
+/* sky: twinkle, milky way, shooting stars */
+const c=$('sky'),x=c.getContext('2d');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W,H,dots=[],haze=[],shoot=[];
+function size(){
+  const r=devicePixelRatio||1;W=innerWidth;H=innerHeight;c.width=W*r;c.height=H*r;x.setTransform(r,0,0,r,0,0);
+  dots=Array.from({length:Math.round(W*H/2200)},()=>({x:Math.random()*W,y:Math.random()*H*.85,r:Math.random()*1.1+.2,p:Math.random()*6.28,s:Math.random()*1.5+.4,c:Math.random()<.15?'#cfe0ff':Math.random()<.08?'#ffe9d6':'#fff'}));
+  haze=Array.from({length:Math.round(W*H/900)},()=>{const t=Math.random(),off=(Math.random()+Math.random()+Math.random()-1.5)*H*.12;return{x:t*W+off*.4,y:H*.05+t*H*.6+off,r:Math.random()*.7+.1,a:Math.random()*.35+.05}});
+}
+function burst(){for(let i=0;i<4;i++)setTimeout(()=>shoot.push({x:Math.random()*W*.7,y:Math.random()*H*.35,v:8+Math.random()*4,life:1}),i*600)}
+function frame(t){
+  x.clearRect(0,0,W,H);
+  const g=x.createLinearGradient(0,H*.05,W,H*.65);g.addColorStop(0,'rgba(120,140,220,0)');g.addColorStop(.5,'rgba(140,160,230,.07)');g.addColorStop(1,'rgba(120,140,220,0)');
+  x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.fillStyle='#dfe6ff';for(const h of haze){x.globalAlpha=h.a;x.fillRect(h.x,h.y,h.r,h.r)}
+  for(const d of dots){x.globalAlpha=still?.75:.45+.45*Math.sin(d.p+t/1000*d.s);x.fillStyle=d.c;x.beginPath();x.arc(d.x,d.y,d.r,0,6.28);x.fill()}
+  if(!still&&Math.random()<.0025)shoot.push({x:Math.random()*W*.7,y:Math.random()*H*.35,v:8+Math.random()*4,life:1});
+  shoot=shoot.filter(s=>{
+    x.globalAlpha=s.life;const lg=x.createLinearGradient(s.x,s.y,s.x-90,s.y-45);lg.addColorStop(0,'#fff');lg.addColorStop(1,'rgba(255,255,255,0)');
+    x.strokeStyle=lg;x.lineWidth=1.6;x.beginPath();x.moveTo(s.x,s.y);x.lineTo(s.x-90,s.y-45);x.stroke();
+    s.x+=s.v;s.y+=s.v/2;s.life-=.018;return s.life>0;
+  });
+  x.globalAlpha=1;if(!still)requestAnimationFrame(frame);
+}
+const ro=new ResizeObserver(()=>{size();if(still)frame(0)});ro.observe(document.body);
+size();if(still)frame(0);else requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
