@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Happy Christmas, Tilly</title>
+<meta name="claude:search" content="An interactive Christmas gift reveal styled as a mini escape room. The viewer solves three small clues to set a three-digit lock on a chocolate box, the lid lifts and a ticket for a chocolate factory escape room for two is revealed. Glossy dark chocolate, gold foil and raspberry accents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1e0f0a;--choc:#3b1f15;--milk:#6b3b26;--gold:#d9b25f;--rasp:#e0457b;--ink:#f6ece4;--soft:#d2b8a8}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;background:radial-gradient(120% 80% at 50% 0%,#4a2619 0%,var(--bg) 60%,#120805 100%);color:var(--ink);font:16px/1.55 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}
+main{max-width:620px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 16px 40px;display:grid;gap:22px;justify-items:center;text-align:center}
+.top small{color:var(--gold);font-size:14px;font-weight:500}
+.top h1{font-size:clamp(36px,8vw,54px);margin-top:6px}
+.top p{color:var(--soft);margin:10px auto 0;max-width:34ch}
+</style>
+<canvas id="fx" aria-hidden="true"></canvas>
+<main>
+  <div class="top">
+    <small>Escape room no. 1</small>
+    <h1>Happy Christmas, Tilly</h1>
+    <p>Your present is locked in this box. Solve the three clues to find the code.</p>
+  </div>
+
+<style>
+.box{position:relative;width:min(92vw,420px);aspect-ratio:5/3.4;perspective:1200px}
+.base{position:absolute;left:0;right:0;bottom:0;height:72%;border-radius:10px 10px 16px 16px;background:linear-gradient(180deg,#4b2718,#2e170f);box-shadow:0 30px 50px rgba(0,0,0,.5),inset 0 2px 0 rgba(255,255,255,.06)}
+.base::after{content:"";position:absolute;left:47%;width:6%;top:0;bottom:0;background:linear-gradient(90deg,#b8913f,#f0d38c,#b8913f)}
+.lid{position:absolute;left:-2%;right:-2%;top:6%;height:30%;border-radius:12px;background:linear-gradient(180deg,#5d321f,#3d1f13);transform-origin:50% 0;transition:transform 1.4s cubic-bezier(.4,0,.2,1),opacity 1s .9s;z-index:2;box-shadow:0 8px 16px rgba(0,0,0,.4),inset 0 2px 0 rgba(255,255,255,.08);display:grid;place-items:center}
+.lid::before{content:"";position:absolute;left:47%;width:6%;top:0;bottom:0;background:linear-gradient(90deg,#b8913f,#f0d38c,#b8913f)}
+.lid span{position:relative;font:italic 20px "DM Serif Display",serif;color:var(--gold);background:#3d1f13;padding:2px 12px;border-radius:6px}
+.open .lid{transform:translateY(-70%) rotateX(70deg);opacity:0}
+.lock{position:absolute;left:50%;top:38%;transform:translateX(-50%);z-index:3;width:120px;transition:transform .8s,opacity .8s}
+.lock svg{width:100%;display:block;filter:drop-shadow(0 8px 10px rgba(0,0,0,.5))}
+.shackle{transition:transform .6s cubic-bezier(.3,1.6,.5,1)}
+.unlocked .shackle{transform:translateY(-14px)}
+.open .lock{transform:translate(-50%,40px) rotate(18deg);opacity:0}
+.shake{animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(calc(-50% - 8px))}40%,80%{transform:translateX(calc(-50% + 8px))}}
+.truffles{position:absolute;left:8%;right:8%;bottom:10%;height:46%;display:grid;grid-template-columns:repeat(4,1fr);gap:6%;align-items:center;opacity:0;transition:opacity .8s .6s}
+.open .truffles{opacity:1}
+.truffles i{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8a5236,#3a1c11 70%);box-shadow:0 4px 6px rgba(0,0,0,.5)}
+.truffles i:nth-child(2n){background:radial-gradient(circle at 35% 30%,#f2c2d2,var(--rasp) 70%)}
+.truffles i:nth-child(3n){background:radial-gradient(circle at 35% 30%,#f7e3a8,#b8913f 70%)}
+</style>
+  <div class="box" id="box" aria-hidden="true">
+    <div class="base"><div class="truffles"><i></i><i></i><i></i><i></i></div></div>
+    <div class="lid"><span>For Tilly</span></div>
+    <div class="lock" id="lock"><svg viewBox="0 0 120 130"><path class="shackle" d="M34 62 V40 a26 26 0 0 1 52 0 V62" fill="none" stroke="#cfa955" stroke-width="10" stroke-linecap="round"/><rect x="18" y="58" width="84" height="66" rx="12" fill="#d9b25f"/><rect x="18" y="58" width="84" height="66" rx="12" fill="url(#g)"/><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d78f"/><stop offset="1" stop-color="#a9822f"/></linearGradient></defs><circle cx="60" cy="86" r="8" fill="#3b1f15"/><rect x="56" y="88" width="8" height="18" rx="3" fill="#3b1f15"/></svg></div>
+  </div>
+
+<style>
+#puzzle{width:100%;display:grid;gap:18px;transition:opacity .6s}
+.clues{display:grid;gap:10px;text-align:left}
+.clue{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start;background:rgba(255,255,255,.04);border:1px solid rgba(217,178,95,.25);border-radius:14px;padding:14px}
+.clue b{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--choc);color:var(--gold);font:20px "DM Serif Display",serif}
+.clue p{margin:0}
+.clue .hint{color:var(--soft);font-size:14px;margin-top:4px;display:none}
+.clue.show .hint{display:block}
+.clue button{background:none;border:0;color:var(--gold);text-decoration:underline;padding:6px 0 0;min-height:32px;font-size:14px}
+.dials{display:flex;justify-content:center;gap:12px}
+.dial{display:grid;justify-items:center;gap:4px}
+.dial button{width:56px;height:40px;border-radius:10px;border:1px solid rgba(217,178,95,.35);background:var(--choc);color:var(--gold);font-size:18px}
+.dial output{width:56px;height:64px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(180deg,#f3d78f,#a9822f);color:#2a140c;font:34px "DM Serif Display",serif;box-shadow:inset 0 2px 6px rgba(0,0,0,.3)}
+.try{background:var(--rasp);color:#fff;border:0;border-radius:999px;min-height:50px;padding:0 34px;font-weight:600;font-size:17px;box-shadow:0 10px 24px rgba(224,69,123,.3)}
+.dial button:focus-visible,.try:focus-visible,.link:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#msg{min-height:24px;color:var(--soft);margin:0}
+.link{background:none;border:0;color:var(--soft);text-decoration:underline;min-height:44px;font-size:14px}
+</style>
+  <section id="puzzle">
+    <div class="clues">
+      <div class="clue"><b>1</b><div><p>How many letters are in your cockapoo's name?</p><p class="hint">He's the one who gets the treats. Count them up.</p><button type="button" data-h>Need a hint?</button></div></div>
+      <div class="clue"><b>2</b><div><p>What day of December is your birthday?</p><p class="hint">Just the day, not the month.</p><button type="button" data-h>Need a hint?</button></div></div>
+      <div class="clue"><b>3</b><div><p>Count the paws on a cockapoo.</p><p class="hint">Front ones plus back ones.</p><button type="button" data-h>Need a hint?</button></div></div>
+    </div>
+    <div class="dials" id="dials"></div>
+    <div><button class="try" id="try" type="button">Try the lock</button></div>
+    <p id="msg" aria-live="polite"></p>
+    <div><button class="link" id="skip" type="button">Just open it</button></div>
+  </section>
+
+<style>
+#reveal{width:100%;display:none;opacity:0;transform:translateY(16px);transition:opacity 1.2s,transform 1.2s cubic-bezier(.2,.8,.2,1)}
+#reveal.on{opacity:1;transform:none}
+.ticket{display:grid;grid-template-columns:minmax(0,1fr) 84px;background:linear-gradient(135deg,#f8efe3,#f1e2cf);color:#2a140c;border-radius:16px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.45);text-align:left}
+.t-main{padding:clamp(22px,5vw,34px)}
+.t-main small{color:#a5305c;font-weight:600;font-size:14px}
+.t-main h2{font-size:clamp(32px,7vw,46px);margin:8px 0 12px;color:#2a140c}
+.t-main h2 em{color:#a5305c}
+.t-main p{margin:0 0 10px;color:#4f3428}
+.sig{font:italic 20px "DM Serif Display",serif;color:#2a140c!important;margin-top:16px!important}
+.stub{position:relative;border-left:2px dashed rgba(42,20,12,.3);display:grid;place-items:center;background:linear-gradient(180deg,#e8c46f,#b8913f)}
+.stub::before,.stub::after{content:"";position:absolute;left:-13px;width:24px;height:24px;border-radius:50%;background:#1e0f0a}
+.stub::before{top:-12px}.stub::after{bottom:-12px}
+.stub span{writing-mode:vertical-rl;transform:rotate(180deg);font:600 14px Jost,sans-serif;letter-spacing:.1em;color:#2a140c;white-space:nowrap}
+@media(max-width:420px){.ticket{grid-template-columns:minmax(0,1fr) 58px}.stub span{font-size:12px}}
+</style>
+  <section id="reveal" aria-live="polite">
+    <article class="ticket">
+      <div class="t-main">
+        <small>You cracked it</small>
+        <h2>A chocolate factory <em>escape room</em> for two</h2>
+        <p>You've spent enough time making the chocolate. This time you get to break out of the factory instead.</p>
+        <p>Pick someone to take with you, and see if you can beat the clock.</p>
+        <p class="sig">Love John, Lucy, Violet and Indigo</p>
+      </div>
+      <div class="stub"><span>ADMIT TWO · ESCAPE ROOM</span></div>
+    </article>
+    <div><button class="link" id="again" type="button">Lock it again</button></div>
+  </section>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const code=[5,6,4],vals=[0,0,0];
+$('dials').innerHTML=vals.map((v,i)=>`<div class="dial"><button type="button" data-d="${i}" data-s="1" aria-label="Digit ${i+1} up">▲</button><output id="o${i}" aria-label="Digit ${i+1}">0</output><button type="button" data-d="${i}" data-s="-1" aria-label="Digit ${i+1} down">▼</button></div>`).join('');
+$('dials').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.d;vals[i]=(vals[i]+ +b.dataset.s+10)%10;$('o'+i).textContent=vals[i];$('msg').textContent=''});
+document.querySelectorAll('[data-h]').forEach(b=>b.addEventListener('click',()=>{b.closest('.clue').classList.add('show');b.remove()}));
+const box=$('box'),lock=$('lock');
+function open(){
+  $('msg').textContent='Click.';box.classList.add('unlocked');
+  setTimeout(()=>{box.classList.add('open');$('puzzle').style.opacity=0},700);
+  setTimeout(()=>{$('puzzle').style.display='none';const r=$('reveal');r.style.display='block';requestAnimationFrame(()=>r.classList.add('on'));burst();r.scrollIntoView({behavior:'smooth',block:'center'})},1700);
+}
+$('try').addEventListener('click',()=>{
+  if(vals.every((v,i)=>v===code[i]))open();
+  else{lock.classList.remove('shake');void lock.offsetWidth;lock.classList.add('shake');$('msg').textContent='Not quite. Check the clues and try again.'}
+});
+$('skip').addEventListener('click',()=>{code.forEach((c,i)=>{vals[i]=c;$('o'+i).textContent=c});open()});
+$('again').addEventListener('click',()=>{
+  box.classList.remove('open','unlocked');$('reveal').classList.remove('on');$('reveal').style.display='none';
+  const p=$('puzzle');p.style.display='grid';p.style.opacity=1;$('msg').textContent='';
+  vals.fill(0);vals.forEach((v,i)=>$('o'+i).textContent=0);window.scrollTo({top:0,behavior:'smooth'});
+});
+/* sprinkles and cocoa nibs */
+const c=$('fx'),x=c.getContext('2d'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W,H,bits=[],run=false;
+function size(){const r=devicePixelRatio||1;W=innerWidth;H=innerHeight;c.width=W*r;c.height=H*r;x.setTransform(r,0,0,r,0,0)}
+function burst(){
+  if(still)return;const cols=['#e0457b','#d9b25f','#f6ece4','#6b3b26','#f2c2d2'];
+  for(let i=0;i<120;i++)bits.push({x:W/2+(Math.random()-.5)*80,y:H*.4,vx:(Math.random()-.5)*9,vy:-Math.random()*11-3,r:Math.random()*6.28,vr:(Math.random()-.5)*.3,w:3+Math.random()*3,h:8+Math.random()*6,c:cols[i%5]});
+  if(!run){run=true;requestAnimationFrame(f)}
+}
+function f(){
+  x.clearRect(0,0,W,H);
+  bits=bits.filter(b=>{b.vy+=.28;b.vx*=.99;b.x+=b.vx;b.y+=b.vy;b.r+=b.vr;x.save();x.translate(b.x,b.y);x.rotate(b.r);x.fillStyle=b.c;x.beginPath();x.roundRect?x.roundRect(-b.w/2,-b.h/2,b.w,b.h,2):x.rect(-b.w/2,-b.h/2,b.w,b.h);x.fill();x.restore();return b.y<H+20});
+  if(bits.length)requestAnimationFrame(f);else{run=false;x.clearRect(0,0,W,H)}
+}
+const ro=new ResizeObserver(size);ro.observe(document.body);size();
+}
+</script>
+</body>
+</html>
